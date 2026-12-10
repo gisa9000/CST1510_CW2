@@ -7,4 +7,26 @@ __pycache__/
 DATA/app.db
 DATA/users.txt
 .streamlit/secrets.toml
-practice/
+practice/ 
+
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Private database
+DATA/app.db
+DATA/app.db-journal
+DATA/app.db-wal
+DATA/app.db-shm
+
+# Private user information
+DATA/users.txt
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Environment variables
+.env
