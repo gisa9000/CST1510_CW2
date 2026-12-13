@@ -1,32 +1,10 @@
 .venv/
 __pycache__/
-.ipynb_checkpoints/
-.pytest_cache/
-.DS_Store
-.env
-DATA/app.db
-DATA/users.txt
-.streamlit/secrets.toml
-practice/ 
-
-# Virtual environment
-.venv/
-
-# Python cache
-__pycache__/
 *.pyc
-
-# Private database
 DATA/app.db
-DATA/app.db-journal
-DATA/app.db-wal
-DATA/app.db-shm
-
-# Private user information
+DATA/app.db-*
 DATA/users.txt
-
-# Jupyter checkpoints
+practice/
 .ipynb_checkpoints/
-
-# Environment variables
+.streamlit/secrets.toml
 .env
