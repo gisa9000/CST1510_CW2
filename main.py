@@ -1,3 +1,5 @@
+from pathlib import Path
+import pandas as pd
 import streamlit as st
 
 from app_model.db import connect_database
@@ -5,12 +7,43 @@ from app_model.schema import create_user_table
 from app_model.session import init_session, log_in, log_out
 from app_model.users import get_user, login_user, register_user
 
+def initialise_earthquake_data():
+    conn = connect_database()
+    try:
+        table_exists = conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name=?",
+            ("records",)
+        ).fetchone()
+
+        if table_exists:
+            return
+
+        csv_path = Path(__file__).resolve().parent / "DATA" / "raw.csv"
+
+        if not csv_path.exists():
+            st.error("DATA/raw.csv is missing. Run fetch_data.py first.")
+            st.stop()
+
+        df = pd.read_csv(csv_path)
+
+        if df.empty:
+            st.error("The earthquake CSV file is empty.")
+            st.stop()
+
+        df.to_sql("records", conn, if_exists="replace", index=False)
+        conn.commit()
+
+    finally:
+        conn.close()
+        
 st.set_page_config(
     page_title="CST1510 Earthquake Data App",
     layout="wide"
 )
 
 init_session()
+
+initialise_earthquake_data()
 
 conn = connect_database()
 create_user_table(conn)
