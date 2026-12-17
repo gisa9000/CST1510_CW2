@@ -16,13 +16,13 @@ require_login()
 
 def find_api_key():
     """Look in an environment variable first, then in .streamlit/secrets.toml."""
-    key = os.environ.get("AI_API_KEY")
+    key = os.environ.get("GROQ_API_KEY")
 
     if key:
         return key
 
     try:
-        return st.secrets["AI_API_KEY"]
+        return st.secrets["GROQ_API_KEY"]
     except Exception:
         return None
 
@@ -31,6 +31,9 @@ st.title("Ask AI about your data")
 st.caption(f"Provider: {AI_PROVIDER}")
 
 api_key = find_api_key()
+
+st.write("API key detected:", bool(api_key))
+st.write("Groq secret exists:", "GROQ_API_KEY" in st.secrets)
 
 if not api_key:
     st.info(
